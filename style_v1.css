@@ -1,0 +1,289 @@
+/* Configurações Gerais e Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#a0f2a6 0%, #ffffff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+    margin: 0;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Container Principal */
+.container {
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Cabeçalho da Página */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Estilização da Logo */
+.logo-escola {
+    max-width: 200px;
+    height: auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    align-self: center;
+}
+
+.header h1 {
+    color: #1e631d;
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.header .boas-vindas {
+    color: #292929;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Container das Opções (Layout em Grade) */
+.opcoes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Estilo Geral do Card */
+.opcao-card {
+    background-color: white;
+    border-radius: 10%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    position: relative;
+    animation: scaleIn 0.6s ease-out backwards;
+}
+
+.opcao-card:nth-child(1) { animation-delay: 0.2s; }
+.opcao-card:nth-child(2) { animation-delay: 0.4s; }
+.opcao-card:nth-child(3) { animation-delay: 0.6s; }
+
+.opcao-card:hover {
+    transform: translateY(-5px);
+}
+
+.icon {
+    position: absolute;
+    left: 5px;
+    top: 10%;
+    transform: translateY(-50%);
+    font-size: 28px;
+}
+
+.color-laranja i {
+    color: #1e631d;
+    margin-right: 20px;
+    margin-left: 10px;
+}
+.color-verde i {
+    color: #ffffff;
+    margin-right: auto;
+    margin-left: 15px;
+}
+.color-branco i {
+    color: #ffffff;
+    margin-right: auto;
+    margin-left: 20px;
+}
+
+/* Cabeçalho do Card */
+.card-header {
+    padding: 20px;
+    text-align: center;
+}
+
+.card-header h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.ident_h2 {
+    margin-left: 10px;
+}
+
+/* Corpo do Card */
+.card-body {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.card-body p {
+    color: #292929;
+    line-height: 1.6;
+    font-size: 1rem;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Estilo Geral dos Botões */
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Verde */
+.color-verde {
+    background-color: #1e631d;
+}
+.color-verde h2 {
+    color: white;
+}
+.btn-verde {
+    background-color: #1e631d;
+    color: white;
+}
+.btn-verde:hover {
+    background-color: green;
+}
+
+/* Laranja */
+.color-laranja {
+    background-color: #ff8c00;
+}
+.color-laranja h2 {
+    color: #1e631d;
+}
+.btn-laranja {
+    background-color: #ff8c00;
+    color: #1e631d;
+}
+.btn-laranja:hover {
+    background-color: #ffa73b;
+}
+
+/* Branco/Verde */
+.color-branco {
+    background-color: #1e631d;
+    border-bottom: 2px solid #e0e0e0;
+}
+.color-branco h2 {
+    color: #ffffff;
+}
+.btn-borda {
+    background-color: #1e631d;
+    color: white;
+    border: 2px solid #1e631d;
+}
+.btn-borda:hover {
+    background-color: green;
+    color: white;
+}
+
+/* Efeito de brilho no hover */
+.opcao-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 100%);
+    transform: skewX(-25deg);
+    transition: 0.7s;
+}
+.opcao-card:hover::after {
+    animation: shine 0.75s;
+}
+@keyframes shine {
+    100% { left: 125%; }
+}
+
+/* Animações */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+    .header h1 {
+        font-size: 2rem;
+    }
+    .opcoes-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Rodapé */
+.footer {
+    background: linear-gradient(160deg, #1e631d, #05b83bd9);
+    color: #ffffff;
+    padding: 40px 20px 20px;
+    margin-top: 50px;
+    width: 100%;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.footer-section h3 {
+    color: #ff7300ee;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.footer-section p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    opacity: 0.9;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    color: #ffffff;
+}
+
+main {
+    flex: 1;
+}
